@@ -3,153 +3,499 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>ADRIAN TRADE SCHEME</title>
+
 <style>
+:root {
+  --gold:#d4af37;
+  --black:#080808;
+  --panel:#151515;
+  --green:#22c77a;
+  --red:#ef5b63;
+  --muted:#999;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:white;font-family:Arial,sans-serif}
-header{background:#111;padding:24px 12px;text-align:center;border-bottom:2px solid #d4af37}
-.logo{color:#d4af37;font-size:24px;font-weight:bold;letter-spacing:2px}
-header p{color:#aaa;margin-top:8px;font-size:11px;letter-spacing:3px}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:16px;background:#171717}
-nav a{color:#d4af37;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#24200f,#080808)}
-.hero h1{font-size:30px;margin-bottom:15px}
-.gold{color:#d4af37}
-.hero p{color:#bbb;line-height:1.7;max-width:600px;margin:auto}
-.container{max-width:1000px;margin:auto;padding:20px}
-.section-title{color:#d4af37;margin:28px 0 15px}
-.card{background:#151515;border:1px solid #55451f;border-radius:12px;padding:20px;margin-bottom:18px}
-.balance{color:#d4af37;font-size:34px;font-weight:bold;margin:12px 0}
-.small{color:#999;font-size:12px;line-height:1.7}
-.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:15px}
-.market-item{background:#202020;padding:17px;border-radius:9px;border:1px solid #333}
-.market-item h3{color:#d4af37;margin-bottom:10px}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#101010;
+  padding:19px 5%;
+  border-bottom:1px solid #59471e;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{
+  color:var(--gold);
+  font-weight:900;
+  font-size:19px;
+  letter-spacing:1.5px;
+}
+.logo span{color:white}
+.demo{
+  border:1px solid var(--green);
+  color:var(--green);
+  padding:7px 11px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+}
+nav{
+  display:flex;
+  gap:23px;
+  padding:15px 5%;
+  background:#141414;
+  overflow-x:auto;
+  border-bottom:1px solid #292929;
+}
+nav a{
+  color:#bbb;
+  text-decoration:none;
+  font-size:13px;
+  white-space:nowrap;
+}
+nav a:hover{color:var(--gold)}
+main{
+  width:92%;
+  max-width:1200px;
+  margin:28px auto;
+}
+.hero{
+  background:linear-gradient(120deg,#2a220e,#111 60%,#080808);
+  border:1px solid #57451e;
+  border-radius:15px;
+  padding:35px 25px;
+  margin-bottom:22px;
+}
+.hero h1{font-size:28px;margin-bottom:12px}
+.hero p{color:#bbb;line-height:1.7;font-size:14px}
+.gold{color:var(--gold)}
+.muted{color:var(--muted);font-size:12px}
+.section-title{
+  font-size:19px;
+  margin:28px 0 15px;
+  color:var(--gold);
+}
+.card{
+  background:var(--panel);
+  border:1px solid #302a1d;
+  border-radius:13px;
+  padding:20px;
+}
+.balance-card{
+  background:linear-gradient(120deg,#251e0c,#151515);
+  border:1px solid #78602a;
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:18px;
+}
+.balance{
+  font-size:37px;
+  color:var(--gold);
+  font-weight:bold;
+  margin:12px 0;
+}
+.balance-bottom{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  color:#aaa;
+  font-size:12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:20px;
+}
+.stat{
+  background:#151515;
+  border:1px solid #292929;
+  border-radius:12px;
+  padding:18px;
+}
+.stat p{color:#999;font-size:11px;margin-bottom:12px}
+.stat strong{font-size:20px}
+.market-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.market{
+  background:#171717;
+  border:1px solid #333;
+  border-radius:11px;
+  padding:17px;
+}
+.market h3{color:var(--gold);font-size:14px;margin-bottom:13px}
 .price{font-size:19px;font-weight:bold}
-.change{color:#aaa;font-size:12px;margin-top:8px}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #333;font-size:13px}
-th{color:#d4af37}
-input,select{width:100%;padding:13px;margin:10px 0;background:#080808;color:white;border:1px solid #66521d;border-radius:6px}
-button{padding:13px 19px;margin:5px 3px 5px 0;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
-.gold-button{background:#d4af37;color:#080808}
-.dark-button{background:#333;color:white;border:1px solid #d4af37}
-#status,#message{color:#d4af37;margin-top:13px;font-size:13px;line-height:1.6}
-.history-item{background:#202020;padding:12px;margin-top:9px;border-radius:6px;font-size:13px;color:#ddd}
-footer{background:#111;text-align:center;padding:25px 12px;color:#999;border-top:1px solid #66521d;font-size:12px;line-height:2}
-@media(max-width:480px){.hero h1{font-size:25px}.logo{font-size:20px}th,td{font-size:11px;padding:10px 5px}}
+.change{font-size:11px;color:#aaa;margin-top:9px}
+.layout{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:15px;
+}
+label{display:block;color:#aaa;font-size:12px;margin-top:13px}
+input,select{
+  display:block;
+  width:100%;
+  padding:13px;
+  background:#090909;
+  color:white;
+  border:1px solid #514322;
+  border-radius:7px;
+  margin-top:8px;
+  outline:none;
+}
+button{
+  padding:13px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.buy{background:var(--green);color:#07190f;width:100%;margin-top:15px}
+.sell{background:var(--red);color:white;width:100%;margin-top:9px}
+.gold-button{background:var(--gold);color:#111}
+.dark-button{background:#292929;color:white;border:1px solid #655020}
+.full{width:100%;margin-top:12px}
+.notice{
+  background:#211c10;
+  border:1px solid #5a4820;
+  color:#d7bd82;
+  border-radius:8px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:500px;
+  font-size:12px;
+}
+th,td{
+  padding:13px 9px;
+  text-align:left;
+  border-bottom:1px solid #303030;
+}
+th{color:var(--gold)}
+.empty{text-align:center;color:#888;padding:20px}
+.parity-result{
+  background:#090909;
+  border:1px solid #55451f;
+  border-radius:10px;
+  padding:22px;
+  text-align:center;
+  margin-top:15px;
+}
+.parity-result strong{
+  display:block;
+  font-size:42px;
+  color:var(--gold);
+  margin:8px;
+}
+.parity-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.parity-buttons button{flex:1}
+footer{
+  margin-top:45px;
+  text-align:center;
+  padding:28px 12px;
+  border-top:1px solid #40351c;
+  background:#101010;
+  color:#888;
+  font-size:12px;
+  line-height:2;
+}
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .market-grid{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  .logo{font-size:15px}
+  .hero h1{font-size:23px}
+  .balance{font-size:30px}
+  .card{padding:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">ADRIAN TRADE SCHEME</div>
-  <p>TRADE • LEARN • GROW</p>
+  <div class="logo">ADRIAN <span>TRADE SCHEME</span></div>
+  <div class="demo">● DEMO ACCOUNT</div>
 </header>
 
 <nav>
   <a href="#home">Home</a>
   <a href="#account">Account</a>
   <a href="#markets">Markets</a>
-  <a href="#demo">Practice</a>
+  <a href="#practice">Practice</a>
+  <a href="#evenodd">Even/Odd</a>
+  <a href="#history">History</a>
   <a href="#learn">Education</a>
 </nav>
 
-<section class="hero" id="home">
-  <h1>Welcome to <span class="gold">Adrian Trade Scheme</span></h1>
-  <p>Explore financial markets, follow market information and develop your trading knowledge in an educational environment.</p>
+<main id="home">
+
+<section class="hero">
+  <h1>Welcome to <span class="gold">ADRIAN TRADE SCHEME</span></h1>
+  <p>
+    Explore financial markets, follow market information
+    and develop your trading knowledge in a modern
+    educational environment.
+  </p>
 </section>
 
-<main class="container">
+<h2 class="section-title" id="account">Account Overview</h2>
 
-<h2 class="section-title" id="account">Demo Account</h2>
-<section class="card">
-  <p class="small">VIRTUAL ACCOUNT BALANCE</p>
+<section class="balance-card">
+  <p class="muted">VIRTUAL ACCOUNT BALANCE</p>
   <div class="balance" id="balance">$10,000.00</div>
-  <p class="small">Practice account • Virtual funds only</p>
+  <div class="balance-bottom">
+    <span>Account type: Demo</span>
+    <span>Virtual funds only</span>
+  </div>
 </section>
 
-<h2 class="section-title" id="markets">Market Watch</h2>
+<section class="grid">
+  <div class="stat">
+    <p>OPEN POSITIONS</p>
+    <strong id="openCount">0</strong>
+  </div>
+  <div class="stat">
+    <p>TOTAL PRACTICE TRADES</p>
+    <strong id="totalCount">0</strong>
+  </div>
+  <div class="stat">
+    <p>VIRTUAL PROFIT / LOSS</p>
+    <strong id="totalPL">$0.00</strong>
+  </div>
+  <div class="stat">
+    <p>ACCOUNT STATUS</p>
+    <strong class="gold">ACTIVE DEMO</strong>
+  </div>
+</section>
+
+<h2 class="section-title" id="markets">Market Overview</h2>
+
 <section class="card">
   <h3 class="gold">Forex Markets</h3>
-  <table>
-    <tr><th>Currency Pair</th><th>Reference Rate</th></tr>
-    <tr><td>EUR/USD</td><td id="eurusd">Loading...</td></tr>
-    <tr><td>GBP/USD</td><td id="gbpusd">Loading...</td></tr>
-  </table>
-  <p class="small">Forex reference rates are daily rates, not live trading quotes.</p>
+  <div class="market-grid" style="margin-top:15px">
+    <div class="market">
+      <h3>EUR/USD</h3>
+      <div class="price" id="eurusd">Loading...</div>
+      <div class="change">Daily reference rate</div>
+    </div>
+    <div class="market">
+      <h3>GBP/USD</h3>
+      <div class="price" id="gbpusd">Loading...</div>
+      <div class="change">Daily reference rate</div>
+    </div>
+  </div>
 
   <h3 class="gold" style="margin-top:25px">Cryptocurrency Markets</h3>
-  <div class="market-grid">
-    <div class="market-item">
+  <div class="market-grid" style="margin-top:15px">
+    <div class="market">
       <h3>Bitcoin</h3>
       <div class="price" id="btcprice">Loading...</div>
       <div class="change" id="btcchange">--</div>
     </div>
-    <div class="market-item">
+    <div class="market">
       <h3>Ethereum</h3>
       <div class="price" id="ethprice">Loading...</div>
       <div class="change" id="ethchange">--</div>
     </div>
   </div>
-  <p id="status">Connecting to market data...</p>
-  <button class="gold-button" onclick="loadMarketData()">Refresh Prices</button>
-  <p class="small">Prices are informational and may be delayed or unavailable.</p>
+
+  <p class="muted" id="marketStatus" style="margin-top:15px">
+    Connecting to market information...
+  </p>
+  <button class="gold-button full" onclick="loadMarketData()">
+    REFRESH MARKET INFORMATION
+  </button>
+  <p class="muted" style="margin-top:12px">
+    Forex reference rates are daily rates, not live trading quotes.
+  </p>
 </section>
 
-<h2 class="section-title" id="demo">Virtual Trading Simulator</h2>
-<section class="card">
-  <p class="small">Choose an asset and a virtual practice amount.</p>
-  <select id="asset">
-    <option value="EUR/USD">EUR/USD</option>
-    <option value="GBP/USD">GBP/USD</option>
-    <option value="BTC/USD">BTC/USD</option>
-    <option value="ETH/USD">ETH/USD</option>
-  </select>
-  <input type="number" id="amount" min="1" step="0.01" placeholder="Virtual amount in USD">
-  <button class="gold-button" onclick="practice('BUY')">Practice Buy</button>
-  <button class="dark-button" onclick="practice('SELL')">Practice Sell</button>
-  <p id="message">Your practice activity will appear here.</p>
-  <button class="dark-button" onclick="resetAccount()">Reset Demo Account</button>
+<h2 class="section-title" id="practice">Virtual Trading Simulator</h2>
+
+<section class="layout">
+  <div class="card">
+    <h3>Practice a Trade</h3>
+    <p class="muted" style="margin-top:8px">
+      Use virtual funds to understand how simulated positions work.
+    </p>
+
+    <label for="asset">Select market</label>
+    <select id="asset">
+      <option value="EUR/USD">EUR/USD</option>
+      <option value="GBP/USD">GBP/USD</option>
+      <option value="BTC/USD">BTC/USD</option>
+      <option value="ETH/USD">ETH/USD</option>
+    </select>
+
+    <label for="amount">Virtual amount (USD)</label>
+    <input type="number" id="amount" min="1"
+      max="10000" step="1" value="100">
+
+    <button class="buy" onclick="openTrade('BUY')">
+      PRACTICE BUY
+    </button>
+    <button class="sell" onclick="openTrade('SELL')">
+      PRACTICE SELL
+    </button>
+
+    <p id="message" class="muted" style="margin-top:15px">
+      Your practice activity will appear here.
+    </p>
+
+    <div class="notice">
+      This simulator uses virtual funds and simulated price movements.
+      It does not connect to a broker or place real orders.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Open Practice Positions</h3>
+    <div class="table-wrap">
+      <table style="margin-top:15px">
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Direction</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="positions">
+          <tr><td colspan="4" class="empty">No open positions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
-<h2 class="section-title">Practice History</h2>
+<h2 class="section-title" id="evenodd">Even / Odd Learning Tool</h2>
+
 <section class="card">
-  <div id="history"><p class="small">No practice activity yet.</p></div>
+  <h3>Number Classification</h3>
+  <p class="muted" style="margin-top:10px;line-height:1.7">
+    Generate a random digit and learn how even and odd numbers
+    are classified. This is a mathematics demonstration,
+    not a trading signal or prediction.
+  </p>
+
+  <button class="gold-button full" onclick="generateDigit()">
+    GENERATE RANDOM DIGIT
+  </button>
+
+  <div class="parity-result">
+    <span class="muted">Generated number</span>
+    <strong id="digit">—</strong>
+    <p id="parityText" class="muted">Waiting for a number</p>
+  </div>
+</section>
+
+<h2 class="section-title" id="history">Practice Trade History</h2>
+
+<section class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Asset</th>
+          <th>Direction</th>
+          <th>Amount</th>
+          <th>Virtual P/L</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="historyRows">
+        <tr><td colspan="5" class="empty">No practice history yet</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <h2 class="section-title" id="learn">Trading Education</h2>
+
 <section class="card">
   <h3 class="gold">Learn Before You Trade</h3>
-  <p class="small" style="margin-top:12px">
-    Understand currency pairs, cryptocurrency markets, price movements, trading terminology and risk management. Learn how markets work before making financial decisions.
+  <p class="muted" style="margin-top:12px;line-height:1.8">
+    Learn about currency pairs, price movements, cryptocurrency,
+    market terminology, probability and risk management.
+    Understand how financial markets work before making
+    financial decisions.
   </p>
 </section>
+
+<div class="notice">
+  <strong>Important:</strong> ADRIAN TRADE SCHEME is an educational
+  prototype. All practice trades use virtual money. No real deposits,
+  withdrawals or live trade execution are available.
+  Market information is not investment advice.
+</div>
+
+<button class="gold-button full" onclick="resetDemo()">
+  RESET DEMO ACCOUNT
+</button>
 
 </main>
 
 <footer>
+  <div class="logo">ADRIAN TRADE SCHEME</div>
+  <p>TRADE • LEARN • GROW</p>
   <p>© 2026 ADRIAN TRADE SCHEME</p>
-  <p>Educational Market Information and Virtual Trading Simulator</p>
-  <p>No real deposits, withdrawals or trade execution.</p>
-  <p>Market data is informational and not investment advice.</p>
+  <p>Educational market information and virtual simulator.</p>
 </footer>
 
 <script>
-let balance = 10000;
-let historyItems = [];
+const STARTING_BALANCE = 10000;
 
-function updateBalance(){
-  document.getElementById("balance").textContent =
-    "$" + balance.toLocaleString("en-US",{
-      minimumFractionDigits:2,
-      maximumFractionDigits:2
-    });
+let balance = STARTING_BALANCE;
+let positions = [];
+let history = [];
+let nextId = 1;
+
+let prices = {
+  "EUR/USD":1.08500,
+  "GBP/USD":1.27000,
+  "BTC/USD":65000,
+  "ETH/USD":3000
+};
+
+function money(value){
+  return "$" + Number(value).toFixed(2);
 }
 
-function practice(type){
-  const amount = Number(document.getElementById("amount").value);
+function currentPrice(asset){
+  return prices[asset];
+}
+
+function updateBalance(){
+  document.getElementById("balance").textContent = money(balance);
+}
+
+function openTrade(direction){
   const asset = document.getElementById("asset").value;
+  const amount = Number(document.getElementById("amount").value);
   const message = document.getElementById("message");
 
   if(!Number.isFinite(amount) || amount <= 0){
@@ -163,40 +509,148 @@ function practice(type){
   }
 
   balance -= amount;
-  updateBalance();
 
-  const time = new Date().toLocaleString();
-  historyItems.unshift(type + " practice • " + asset +
-    " • $" + amount.toFixed(2) + " • " + time);
-
-  document.getElementById("history").innerHTML =
-    historyItems.map(item =>
-      '<div class="history-item"></div>'
-    ).join("");
-
-  document.querySelectorAll(".history-item").forEach((el,i)=>{
-    el.textContent = historyItems[i];
+  positions.push({
+    id:nextId++,
+    asset:asset,
+    direction:direction,
+    amount:amount,
+    entry:currentPrice(asset)
   });
 
   message.textContent =
-    "Virtual " + type + " practice recorded for " +
-    asset + ". No real trade was placed.";
+    "Your virtual " + direction + " practice position was opened.";
 
-  document.getElementById("amount").value = "";
+  document.getElementById("amount").value = 100;
+
+  render();
 }
 
-function resetAccount(){
-  balance = 10000;
-  historyItems = [];
-  updateBalance();
-  document.getElementById("history").innerHTML =
-    '<p class="small">No practice activity yet.</p>';
+function closeTrade(id){
+  const index = positions.findIndex(p => p.id === id);
+  if(index === -1) return;
+
+  const trade = positions[index];
+  const exit = currentPrice(trade.asset);
+
+  let movement = (exit - trade.entry) / trade.entry;
+
+  if(trade.direction === "SELL"){
+    movement = -movement;
+  }
+
+  const profit = trade.amount * movement;
+  const returned = Math.max(0,trade.amount + profit);
+
+  balance += returned;
+
+  history.unshift({
+    asset:trade.asset,
+    direction:trade.direction,
+    amount:trade.amount,
+    profit:profit
+  });
+
+  positions.splice(index,1);
+
   document.getElementById("message").textContent =
-    "Demo account reset to $10,000.";
+    "Practice position closed. Virtual result: " + money(profit);
+
+  render();
+}
+
+function render(){
+  updateBalance();
+
+  document.getElementById("openCount").textContent =
+    positions.length;
+
+  document.getElementById("totalCount").textContent =
+    positions.length + history.length;
+
+  const totalPL = history.reduce((sum,t)=>sum+t.profit,0);
+
+  const pl = document.getElementById("totalPL");
+  pl.textContent = money(totalPL);
+  pl.style.color = totalPL >= 0 ? "#22c77a" : "#ef5b63";
+
+  const positionTable = document.getElementById("positions");
+
+  if(positions.length === 0){
+    positionTable.innerHTML =
+      '<tr><td colspan="4" class="empty">No open positions</td></tr>';
+  }else{
+    positionTable.innerHTML = positions.map(t=>`
+      <tr>
+        <td>${t.asset}</td>
+        <td>${t.direction}</td>
+        <td>${money(t.amount)}</td>
+        <td>
+          <button class="gold-button"
+            onclick="closeTrade(${t.id})">Close</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  const historyTable = document.getElementById("historyRows");
+
+  if(history.length === 0){
+    historyTable.innerHTML =
+      '<tr><td colspan="5" class="empty">No practice history yet</td></tr>';
+  }else{
+    historyTable.innerHTML = history.map(t=>`
+      <tr>
+        <td>${t.asset}</td>
+        <td>${t.direction}</td>
+        <td>${money(t.amount)}</td>
+        <td style="color:${t.profit >= 0 ? '#22c77a' : '#ef5b63'}">
+          ${money(t.profit)}
+        </td>
+        <td>Closed</td>
+      </tr>
+    `).join("");
+  }
+}
+
+function generateDigit(){
+  const number = Math.floor(Math.random()*10);
+
+  document.getElementById("digit").textContent = number;
+
+  document.getElementById("parityText").textContent =
+    number % 2 === 0
+    ? "EVEN — divisible by 2"
+    : "ODD — not divisible by 2";
+}
+
+function resetDemo(){
+  if(!confirm("Reset all virtual funds and practice history?")){
+    return;
+  }
+
+  balance = STARTING_BALANCE;
+  positions = [];
+  history = [];
+  nextId = 1;
+
+  document.getElementById("message").textContent =
+    "Your virtual account has been reset to $10,000.";
+
+  render();
+}
+
+function updateSimulatedPrices(){
+  prices["EUR/USD"] += (Math.random()-0.5)*0.0008;
+  prices["GBP/USD"] += (Math.random()-0.5)*0.001;
+  prices["BTC/USD"] += (Math.random()-0.5)*100;
+  prices["ETH/USD"] += (Math.random()-0.5)*8;
+
+  render();
 }
 
 async function loadMarketData(){
-  const status = document.getElementById("status");
+  const status = document.getElementById("marketStatus");
   status.textContent = "Loading market information...";
 
   try{
@@ -204,47 +658,49 @@ async function loadMarketData(){
       "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true"
     );
 
-    if(!response.ok) throw new Error("Crypto data unavailable");
+    if(!response.ok) throw new Error("Data unavailable");
 
     const data = await response.json();
 
     document.getElementById("btcprice").textContent =
-      "$" + data.bitcoin.usd.toLocaleString("en-US");
-
-    document.getElementById("btcchange").textContent =
-      "24h change: " + data.bitcoin.usd_24h_change.toFixed(2) + "%";
+      money(data.bitcoin.usd);
 
     document.getElementById("ethprice").textContent =
-      "$" + data.ethereum.usd.toLocaleString("en-US");
+      money(data.ethereum.usd);
+
+    document.getElementById("btcchange").textContent =
+      "24h change: " +
+      Number(data.bitcoin.usd_24h_change).toFixed(2) + "%";
 
     document.getElementById("ethchange").textContent =
-      "24h change: " + data.ethereum.usd_24h_change.toFixed(2) + "%";
+      "24h change: " +
+      Number(data.ethereum.usd_24h_change).toFixed(2) + "%";
 
-    status.textContent = "Cryptocurrency prices updated. Forex rates loading separately.";
+    status.textContent = "Cryptocurrency information updated.";
 
   }catch(error){
     status.textContent =
-      "Cryptocurrency data unavailable right now. Try refreshing later.";
+      "Cryptocurrency data unavailable. Try again later.";
   }
 
   try{
-    const [eurResponse,gbpResponse] = await Promise.all([
+    const results = await Promise.all([
       fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD"),
       fetch("https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD")
     ]);
 
-    if(!eurResponse.ok || !gbpResponse.ok){
-      throw new Error("Forex reference rates unavailable");
+    if(!results[0].ok || !results[1].ok){
+      throw new Error("Forex data unavailable");
     }
 
-    const eurData = await eurResponse.json();
-    const gbpData = await gbpResponse.json();
+    const eur = await results[0].json();
+    const gbp = await results[1].json();
 
     document.getElementById("eurusd").textContent =
-      eurData.rates.USD.toFixed(4);
+      eur.rates.USD.toFixed(5);
 
     document.getElementById("gbpusd").textContent =
-      gbpData.rates.USD.toFixed(4);
+      gbp.rates.USD.toFixed(5);
 
   }catch(error){
     document.getElementById("eurusd").textContent = "Unavailable";
@@ -252,8 +708,9 @@ async function loadMarketData(){
   }
 }
 
-updateBalance();
+render();
 loadMarketData();
+setInterval(updateSimulatedPrices,3000);
 </script>
 
 </body>
