@@ -3,160 +3,258 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adrian Trade Scheme</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADRIAN TRADE SCHEME</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d13;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#111923;border-bottom:1px solid #b99846}
-.logo{color:#d9b65b;font-size:24px;font-weight:bold}
-nav{display:flex;gap:18px;padding:15px;overflow:auto}
-nav a{color:white;text-decoration:none;white-space:nowrap}
-main{padding:20px;max-width:1000px;margin:auto}
-.hero{padding:28px 20px;background:linear-gradient(135deg,#182536,#10151c);border-radius:14px}
-h1{color:#e3c16c}
-.card{background:#151e29;padding:20px;border-radius:12px;margin:15px 0;border:1px solid #293443}
-.gold{color:#e3c16c}
-.balance{font-size:32px;font-weight:bold;margin:10px 0}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:12px 5px;border-bottom:1px solid #303a46}
-button{background:#d6b45b;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;margin:5px;cursor:pointer}
-input,select{padding:12px;border-radius:6px;border:1px solid #44505f;background:#0c131d;color:white;width:100%;margin:8px 0}
-footer{text-align:center;color:#9aa5b1;padding:25px}
-.small{font-size:12px;color:#aab4bf;line-height:1.6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:white;font-family:Arial,sans-serif}
+header{background:#111;padding:24px 12px;text-align:center;border-bottom:2px solid #d4af37}
+.logo{color:#d4af37;font-size:24px;font-weight:bold;letter-spacing:2px}
+header p{color:#aaa;margin-top:8px;font-size:11px;letter-spacing:3px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:16px;background:#171717}
+nav a{color:#d4af37;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#24200f,#080808)}
+.hero h1{font-size:30px;margin-bottom:15px}
+.gold{color:#d4af37}
+.hero p{color:#bbb;line-height:1.7;max-width:600px;margin:auto}
+.container{max-width:1000px;margin:auto;padding:20px}
+.section-title{color:#d4af37;margin:28px 0 15px}
+.card{background:#151515;border:1px solid #55451f;border-radius:12px;padding:20px;margin-bottom:18px}
+.balance{color:#d4af37;font-size:34px;font-weight:bold;margin:12px 0}
+.small{color:#999;font-size:12px;line-height:1.7}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:15px}
+.market-item{background:#202020;padding:17px;border-radius:9px;border:1px solid #333}
+.market-item h3{color:#d4af37;margin-bottom:10px}
+.price{font-size:19px;font-weight:bold}
+.change{color:#aaa;font-size:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid #333;font-size:13px}
+th{color:#d4af37}
+input,select{width:100%;padding:13px;margin:10px 0;background:#080808;color:white;border:1px solid #66521d;border-radius:6px}
+button{padding:13px 19px;margin:5px 3px 5px 0;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
+.gold-button{background:#d4af37;color:#080808}
+.dark-button{background:#333;color:white;border:1px solid #d4af37}
+#status,#message{color:#d4af37;margin-top:13px;font-size:13px;line-height:1.6}
+.history-item{background:#202020;padding:12px;margin-top:9px;border-radius:6px;font-size:13px;color:#ddd}
+footer{background:#111;text-align:center;padding:25px 12px;color:#999;border-top:1px solid #66521d;font-size:12px;line-height:2}
+@media(max-width:480px){.hero h1{font-size:25px}.logo{font-size:20px}th,td{font-size:11px;padding:10px 5px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">ADRIAN TRADE SCHEME</div>
-<div class="small">FOREX • CRYPTO • LEARN TO TRADE</div>
+  <div class="logo">ADRIAN TRADE SCHEME</div>
+  <p>TRADE • LEARN • GROW</p>
 </header>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#markets">Markets</a>
-<a href="#demo">Demo Trading</a>
-<a href="#learn">Learn</a>
+  <a href="#home">Home</a>
+  <a href="#account">Account</a>
+  <a href="#markets">Markets</a>
+  <a href="#demo">Practice</a>
+  <a href="#learn">Education</a>
 </nav>
-<main>
+
 <section class="hero" id="home">
-<p class="gold">WELCOME TO ADRIAN TRADE SCHEME</p>
-<h1>Explore the Financial Markets</h1>
-<p>Learn about Forex and Cryptocurrency through market information and simulated trading.</p>
-<a href="#demo"><button>Start Demo Trading</button></a>
+  <h1>Welcome to <span class="gold">Adrian Trade Scheme</span></h1>
+  <p>Explore financial markets, follow market information and develop your trading knowledge in an educational environment.</p>
 </section>
 
+<main class="container">
+
+<h2 class="section-title" id="account">Demo Account</h2>
 <section class="card">
-<h2>Demo Account</h2>
-<p class="small">Virtual funds only — no real money involved.</p>
-<div class="balance gold" id="balance">$10,000.00</div>
-<p>Virtual account balance</p>
-</section>
-<section class="card" id="markets">
-<h2>Market Watch</h2>
-<table>
-<tr><th>Market</th><th>Asset</th><th>Type</th></tr>
-<tr><td>EUR/USD</td><td>Forex</td><td>Currency pair</td></tr>
-<tr><td>GBP/USD</td><td>Forex</td><td>Currency pair</td></tr>
-<tr><td>BTC/USD</td><td>Crypto</td><td>Bitcoin</td></tr>
-<tr><td>ETH/USD</td><td>Crypto</td><td>Ethereum</td></tr>
-</table>
-<p class="small">Illustrative market watchlist. Prices are not live quotes.</p>
+  <p class="small">VIRTUAL ACCOUNT BALANCE</p>
+  <div class="balance" id="balance">$10,000.00</div>
+  <p class="small">Practice account • Virtual funds only</p>
 </section>
 
-
-<section class="card" id="demo">
-<h2>Virtual Trading Simulator</h2>
-<label>Choose market</label>
-<select id="asset">
-<option>EUR/USD</option>
-<option>GBP/USD</option>
-<option>BTC/USD</option>
-<option>ETH/USD</option>
-</select>
-<label>Virtual trade amount ($)</label>
-<input id="amount" type="number" min="1" max="10000" value="100">
-<button onclick="trade('BUY')">Simulate Buy</button>
-<button onclick="trade('SELL')">Simulate Sell</button>
-<p id="message" class="gold">Ready for a practice trade.</p>
-</section>
-
-<section class="card" id="learn">
-<h2>Trading Education</h2>
-<p>Learn the basics before considering any financial activity.</p>
-<ul>
-<li>Understanding Forex markets</li>
-<li>Understanding cryptocurrencies</li>
-<li>Risk management</li>
-<li>Trading psychology</li>
-<li>Demo trading practice</li>
-</ul>
-</section>
-<p class="small">Educational simulator only. It does not execute real trades, connect to brokers, or guarantee profits. Trading involves the risk of losing money.</p>
-</main>
-<footer>© 2026 Adrian Trade Scheme</footer>
-<script>
-let balance=10000;
-function trade(side){
-let amount=Number(document.getElementById('amount').value);
-let asset=document.getElementById('asset').value;
-let message=document.getElementById('message');
-if(!Number.isFinite(amount)||amount<=0||amount>balance){
-message.textContent='Enter a valid amount within your virtual balance.';
-return;
-}
-balance-=amount;
-document.getElementById('balance').textContent='$'+balance.toFixed(2);
-message.textContent=side+' practice order recorded for '+asset+'. Virtual amount: $'+amount.toFixed(2)+'. No real trade was made.';
-}
-  
-<section class="card" id="markets">
-  <h2>Market Watch</h2>
-
-  <p class="small">Educational market information</p>
-
+<h2 class="section-title" id="markets">Market Watch</h2>
+<section class="card">
+  <h3 class="gold">Forex Markets</h3>
   <table>
-    <tr>
-      <th>Market</th>
-      <th>Price (USD)</th>
-      <th>24h Change</th>
-    </tr>
-
-    <tr>
-      <td>EUR/USD</td>
-      <td id="eurusd">Loading...</td>
-      <td id="eurchange">--</td>
-    </tr>
-
-    <tr>
-      <td>GBP/USD</td>
-      <td id="gbpusd">Loading...</td>
-      <td id="gbpchange">--</td>
-    </tr>
-
-    <tr>
-      <td>BTC/USD</td>
-      <td id="btcprice">Loading...</td>
-      <td id="btcchange">Loading...</td>
-    </tr>
-
-    <tr>
-      <td>ETH/USD</td>
-      <td id="ethprice">Loading...</td>
-      <td id="ethchange">Loading...</td>
-    </tr>
+    <tr><th>Currency Pair</th><th>Reference Rate</th></tr>
+    <tr><td>EUR/USD</td><td id="eurusd">Loading...</td></tr>
+    <tr><td>GBP/USD</td><td id="gbpusd">Loading...</td></tr>
   </table>
+  <p class="small">Forex reference rates are daily rates, not live trading quotes.</p>
 
-  <p class="small" id="marketstatus">
-    Connecting to market-data sources...
-  </p>
+  <h3 class="gold" style="margin-top:25px">Cryptocurrency Markets</h3>
+  <div class="market-grid">
+    <div class="market-item">
+      <h3>Bitcoin</h3>
+      <div class="price" id="btcprice">Loading...</div>
+      <div class="change" id="btcchange">--</div>
+    </div>
+    <div class="market-item">
+      <h3>Ethereum</h3>
+      <div class="price" id="ethprice">Loading...</div>
+      <div class="change" id="ethchange">--</div>
+    </div>
+  </div>
+  <p id="status">Connecting to market data...</p>
+  <button class="gold-button" onclick="loadMarketData()">Refresh Prices</button>
+  <p class="small">Prices are informational and may be delayed or unavailable.</p>
+</section>
 
-  <button onclick="loadMarketData()">Refresh Prices</button>
+<h2 class="section-title" id="demo">Virtual Trading Simulator</h2>
+<section class="card">
+  <p class="small">Choose an asset and a virtual practice amount.</p>
+  <select id="asset">
+    <option value="EUR/USD">EUR/USD</option>
+    <option value="GBP/USD">GBP/USD</option>
+    <option value="BTC/USD">BTC/USD</option>
+    <option value="ETH/USD">ETH/USD</option>
+  </select>
+  <input type="number" id="amount" min="1" step="0.01" placeholder="Virtual amount in USD">
+  <button class="gold-button" onclick="practice('BUY')">Practice Buy</button>
+  <button class="dark-button" onclick="practice('SELL')">Practice Sell</button>
+  <p id="message">Your practice activity will appear here.</p>
+  <button class="dark-button" onclick="resetAccount()">Reset Demo Account</button>
+</section>
 
-  <p class="small">
-    Market information is educational only. Prices may be delayed or unavailable.
+<h2 class="section-title">Practice History</h2>
+<section class="card">
+  <div id="history"><p class="small">No practice activity yet.</p></div>
+</section>
+
+<h2 class="section-title" id="learn">Trading Education</h2>
+<section class="card">
+  <h3 class="gold">Learn Before You Trade</h3>
+  <p class="small" style="margin-top:12px">
+    Understand currency pairs, cryptocurrency markets, price movements, trading terminology and risk management. Learn how markets work before making financial decisions.
   </p>
 </section>
-  
+
+</main>
+
+<footer>
+  <p>© 2026 ADRIAN TRADE SCHEME</p>
+  <p>Educational Market Information and Virtual Trading Simulator</p>
+  <p>No real deposits, withdrawals or trade execution.</p>
+  <p>Market data is informational and not investment advice.</p>
+</footer>
+
+<script>
+let balance = 10000;
+let historyItems = [];
+
+function updateBalance(){
+  document.getElementById("balance").textContent =
+    "$" + balance.toLocaleString("en-US",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    });
+}
+
+function practice(type){
+  const amount = Number(document.getElementById("amount").value);
+  const asset = document.getElementById("asset").value;
+  const message = document.getElementById("message");
+
+  if(!Number.isFinite(amount) || amount <= 0){
+    message.textContent = "Enter a valid virtual amount.";
+    return;
+  }
+
+  if(amount > balance){
+    message.textContent = "Your virtual balance is too low.";
+    return;
+  }
+
+  balance -= amount;
+  updateBalance();
+
+  const time = new Date().toLocaleString();
+  historyItems.unshift(type + " practice • " + asset +
+    " • $" + amount.toFixed(2) + " • " + time);
+
+  document.getElementById("history").innerHTML =
+    historyItems.map(item =>
+      '<div class="history-item"></div>'
+    ).join("");
+
+  document.querySelectorAll(".history-item").forEach((el,i)=>{
+    el.textContent = historyItems[i];
+  });
+
+  message.textContent =
+    "Virtual " + type + " practice recorded for " +
+    asset + ". No real trade was placed.";
+
+  document.getElementById("amount").value = "";
+}
+
+function resetAccount(){
+  balance = 10000;
+  historyItems = [];
+  updateBalance();
+  document.getElementById("history").innerHTML =
+    '<p class="small">No practice activity yet.</p>';
+  document.getElementById("message").textContent =
+    "Demo account reset to $10,000.";
+}
+
+async function loadMarketData(){
+  const status = document.getElementById("status");
+  status.textContent = "Loading market information...";
+
+  try{
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true"
+    );
+
+    if(!response.ok) throw new Error("Crypto data unavailable");
+
+    const data = await response.json();
+
+    document.getElementById("btcprice").textContent =
+      "$" + data.bitcoin.usd.toLocaleString("en-US");
+
+    document.getElementById("btcchange").textContent =
+      "24h change: " + data.bitcoin.usd_24h_change.toFixed(2) + "%";
+
+    document.getElementById("ethprice").textContent =
+      "$" + data.ethereum.usd.toLocaleString("en-US");
+
+    document.getElementById("ethchange").textContent =
+      "24h change: " + data.ethereum.usd_24h_change.toFixed(2) + "%";
+
+    status.textContent = "Cryptocurrency prices updated. Forex rates loading separately.";
+
+  }catch(error){
+    status.textContent =
+      "Cryptocurrency data unavailable right now. Try refreshing later.";
+  }
+
+  try{
+    const [eurResponse,gbpResponse] = await Promise.all([
+      fetch("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD"),
+      fetch("https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD")
+    ]);
+
+    if(!eurResponse.ok || !gbpResponse.ok){
+      throw new Error("Forex reference rates unavailable");
+    }
+
+    const eurData = await eurResponse.json();
+    const gbpData = await gbpResponse.json();
+
+    document.getElementById("eurusd").textContent =
+      eurData.rates.USD.toFixed(4);
+
+    document.getElementById("gbpusd").textContent =
+      gbpData.rates.USD.toFixed(4);
+
+  }catch(error){
+    document.getElementById("eurusd").textContent = "Unavailable";
+    document.getElementById("gbpusd").textContent = "Unavailable";
+  }
+}
+
+updateBalance();
+loadMarketData();
 </script>
+
 </body>
 </html>
