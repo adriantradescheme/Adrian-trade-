@@ -51,7 +51,6 @@ footer{text-align:center;color:#9aa5b1;padding:25px}
 <div class="balance gold" id="balance">$10,000.00</div>
 <p>Virtual account balance</p>
 </section>
-
 <section class="card" id="markets">
 <h2>Market Watch</h2>
 <table>
@@ -63,6 +62,7 @@ footer{text-align:center;color:#9aa5b1;padding:25px}
 </table>
 <p class="small">Illustrative market watchlist. Prices are not live quotes.</p>
 </section>
+
 
 <section class="card" id="demo">
 <h2>Virtual Trading Simulator</h2>
@@ -108,6 +108,55 @@ balance-=amount;
 document.getElementById('balance').textContent='$'+balance.toFixed(2);
 message.textContent=side+' practice order recorded for '+asset+'. Virtual amount: $'+amount.toFixed(2)+'. No real trade was made.';
 }
+  
+<section class="card" id="markets">
+  <h2>Market Watch</h2>
+
+  <p class="small">Educational market information</p>
+
+  <table>
+    <tr>
+      <th>Market</th>
+      <th>Price (USD)</th>
+      <th>24h Change</th>
+    </tr>
+
+    <tr>
+      <td>EUR/USD</td>
+      <td id="eurusd">Loading...</td>
+      <td id="eurchange">--</td>
+    </tr>
+
+    <tr>
+      <td>GBP/USD</td>
+      <td id="gbpusd">Loading...</td>
+      <td id="gbpchange">--</td>
+    </tr>
+
+    <tr>
+      <td>BTC/USD</td>
+      <td id="btcprice">Loading...</td>
+      <td id="btcchange">Loading...</td>
+    </tr>
+
+    <tr>
+      <td>ETH/USD</td>
+      <td id="ethprice">Loading...</td>
+      <td id="ethchange">Loading...</td>
+    </tr>
+  </table>
+
+  <p class="small" id="marketstatus">
+    Connecting to market-data sources...
+  </p>
+
+  <button onclick="loadMarketData()">Refresh Prices</button>
+
+  <p class="small">
+    Market information is educational only. Prices may be delayed or unavailable.
+  </p>
+</section>
+  
 </script>
 </body>
 </html>
