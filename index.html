@@ -898,6 +898,74 @@ chartTimer = setInterval(updateChart, chartSpeed);
 loadSavedInformation();
 
 window.addEventListener("resize", drawChart);
+       let botRunning = false;
+let botSessionCount = 0;
+let botObservationCount = 0;
+let botTimer = null;
+
+function saveBot() {
+  const name = document.getElementById("botName").value.trim();
+  const type = document.getElementById("botType").value;
+  const timeframe = document.getElementById("botTimeframe").value;
+
+  if (!name) {
+    document.getElementById("botStatus").textContent =
+      "Enter a strategy name first.";
+    return;
+  }
+
+  localStorage.setItem("demoBotConfig", JSON.stringify({
+    name, type, timeframe
+  }));
+
+  document.getElementById("botStatus").textContent =
+    "Demo configuration saved successfully.";
+}
+
+function startBot() {
+  const config = localStorage.getItem("demoBotConfig");
+
+  if (!config) {
+    document.getElementById("botState").textContent = "SAVE CONFIG FIRST";
+    return;
+  }
+
+  if (botRunning) return;
+
+  botRunning = true;
+  botSessionCount++;
+
+  document.getElementById("botState").textContent = "RUNNING (DEMO)";
+  document.getElementById("botSessions").textContent = botSessionCount;
+
+  botTimer = setInterval(() => {
+    botObservationCount++;
+    document.getElementById("botObservations").textContent =
+      botObservationCount;
+  }, 3000);
+}
+
+function pauseBot() {
+  if (botTimer) clearInterval(botTimer);
+
+  botTimer = null;
+  botRunning = false;
+
+  document.getElementById("botState").textContent = "PAUSED";
+}
+
+function resetBot() {
+  if (botTimer) clearInterval(botTimer);
+
+  botTimer = null;
+  botRunning = false;
+  botSessionCount = 0;
+  botObservationCount = 0;
+
+  document.getElementById("botState").textContent = "STOPPED";
+  document.getElementById("botSessions").textContent = "0";
+  document.getElementById("botObservations").textContent = "0";
+}
 </script>
 
 </body>
