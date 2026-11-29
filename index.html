@@ -595,6 +595,45 @@ footer {
     <p id="assistantAnswer" class="blue" style="margin-top:12px"></p>
   </div>
 </section>
+  <section id="bot-performance">
+  <h2 class="section-title">BOT PERFORMANCE DASHBOARD</h2>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">SIMULATION</span>
+      <h3>Total Sessions</h3>
+      <div class="big-number blue" id="performanceSessions">0</div>
+    </div>
+
+    <div class="card">
+      <span class="tag">OBSERVATIONS</span>
+      <h3>Total Observations</h3>
+      <div class="big-number gold" id="performanceObservations">0</div>
+    </div>
+
+    <div class="card">
+      <span class="tag">BOT STATUS</span>
+      <h3>Current Status</h3>
+      <div class="big-number blue" id="performanceStatus">STOPPED</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Saved Strategy Details</h3>
+    <p id="performanceName" class="muted">No strategy saved yet.</p>
+    <p id="performanceType" class="muted">Category: Not set</p>
+    <p id="performanceTimeframe" class="muted">Timeframe: Not set</p>
+  </div>
+
+  <div class="panel">
+    <h3>Simulation Report</h3>
+    <p class="muted">
+      This dashboard tracks educational simulation activity only.
+      It does not measure real trading profits or predict market results.
+    </p>
+    <button onclick="refreshPerformance()">Refresh Dashboard</button>
+  </div>
+  </section>
 
 <div class="notice">
   ADRIAN TRADE SCHEME PRO is an independent educational demonstration. It is not affiliated with Deriv and does not provide live market data, financial advice, trade signals or real-money trading.
@@ -966,6 +1005,34 @@ function resetBot() {
   document.getElementById("botSessions").textContent = "0";
   document.getElementById("botObservations").textContent = "0";
 }
+       function refreshPerformance() {
+  document.getElementById("performanceSessions").textContent =
+    botSessionCount;
+
+  document.getElementById("performanceObservations").textContent =
+    botObservationCount;
+
+  document.getElementById("performanceStatus").textContent =
+    botRunning ? "RUNNING" : "STOPPED / PAUSED";
+
+  const saved = localStorage.getItem("demoBotConfig");
+
+  if (saved) {
+    const config = JSON.parse(saved);
+
+    document.getElementById("performanceName").textContent =
+      "Strategy: " + config.name;
+
+    document.getElementById("performanceType").textContent =
+      "Category: " + config.type;
+
+    document.getElementById("performanceTimeframe").textContent =
+      "Timeframe: " + config.timeframe;
+  }
+}
+
+setInterval(refreshPerformance, 1000);
+refreshPerformance();
 </script>
 
 </body>
