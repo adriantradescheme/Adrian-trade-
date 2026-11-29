@@ -427,6 +427,73 @@ footer {
     </div>
   </div>
 </section>
+  <section id="bot-builder">
+  <h2 class="section-title">ADRIAN BOT BUILDER PRO</h2>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">BOT CONFIGURATION</span>
+      <h3>Build Your Learning Strategy</h3>
+
+      <label for="botName">Strategy name</label>
+      <input id="botName" placeholder="My Demo Strategy">
+
+      <label for="botType">Strategy category</label>
+      <select id="botType">
+        <option>Trend Learning</option>
+        <option>Even and Odd Concepts</option>
+        <option>Market Observation</option>
+        <option>Risk Management</option>
+      </select>
+
+      <label for="botTimeframe">Study timeframe</label>
+      <select id="botTimeframe">
+        <option>1 minute</option>
+        <option>5 minutes</option>
+        <option>15 minutes</option>
+        <option>1 hour</option>
+      </select>
+
+      <button onclick="saveBot()">Save Configuration</button>
+      <p id="botStatus" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <span class="tag">SIMULATION ONLY</span>
+      <h3>Bot Control Centre</h3>
+      <div class="big-number blue" id="botState">STOPPED</div>
+      <p class="muted">Educational simulation status</p>
+
+      <button onclick="startBot()">Start Simulation</button>
+      <button class="secondary" onclick="pauseBot()">Pause</button>
+      <button class="gold-button" onclick="resetBot()">Reset</button>
+    </div>
+
+    <div class="card">
+      <h3>Demo Statistics</h3>
+      <p class="muted">Simulation sessions</p>
+      <div class="big-number gold" id="botSessions">0</div>
+      <p class="muted">Practice observations</p>
+      <div class="big-number blue" id="botObservations">0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Strategy Library</h3>
+    <div class="grid">
+      <div class="card">
+        <h3 class="green">FREE</h3>
+        <p class="muted">Trend Learning</p>
+        <p class="muted">Study how market trends are identified.</p>
+      </div>
+      <div class="card">
+        <h3 class="gold">PREMIUM</h3>
+        <p class="muted">Advanced Strategy Studies</p>
+        <p class="muted">A placeholder for advanced educational lessons.</p>
+      </div>
+    </div>
+  </div>
+  </section>
 
 <section id="practice">
   <h2 class="section-title">Virtual Practice Desk</h2>
