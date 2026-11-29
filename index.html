@@ -2,296 +2,295 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADRIAN TRADE SCHEME PRO</title>
 
 <style>
 :root {
-  --bg: #070b16;
-  --panel: #101a2d;
-  --panel2: #14223a;
-  --blue: #168cff;
-  --cyan: #00d4ff;
-  --gold: #f5c451;
-  --text: #f4f7ff;
-  --muted: #91a2bd;
-  --border: #263956;
-  --green: #20d69a;
-  --red: #ff6174;
+  --bg:#05070d;
+  --panel:#0c1424;
+  --panel2:#101d32;
+  --blue:#087cff;
+  --cyan:#00d9ff;
+  --gold:#e9b949;
+  --text:#f4f7ff;
+  --muted:#91a1bb;
+  --border:#1d3454;
+  --green:#16d99b;
+  --red:#ff526d;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 
 header {
-  background: #080f20;
-  border-bottom: 1px solid var(--border);
-  padding: 17px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
+  background:#070b14;
+  border-bottom:1px solid var(--border);
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
 }
 
 .logo {
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 1px;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
 }
 
 .logo span {
-  color: var(--cyan);
+  color:var(--cyan);
 }
 
 nav {
-  display: flex;
-  gap: 17px;
-  flex-wrap: wrap;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
 }
 
 nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 13px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
 }
 
 nav a:hover {
-  color: var(--cyan);
+  color:var(--cyan);
 }
 
 .container {
-  width: 92%;
-  max-width: 1250px;
-  margin: 25px auto;
+  width:93%;
+  max-width:1250px;
+  margin:25px auto;
 }
 
 .welcome {
-  background: linear-gradient(120deg, #10284c, #10172c 65%, #182344);
-  border: 1px solid #24518a;
-  border-radius: 16px;
-  padding: 25px;
-  margin-bottom: 22px;
+  background:linear-gradient(120deg,#071c38,#0b1427,#17152b);
+  border:1px solid #1260a0;
+  border-radius:16px;
+  padding:27px;
+  margin-bottom:23px;
+  box-shadow:0 0 25px #006dff15;
 }
 
 .welcome h1 {
-  font-size: 27px;
-  margin-bottom: 9px;
+  font-size:27px;
+  margin:10px 0;
 }
 
 .welcome p {
-  color: #b6c8e5;
-  line-height: 1.6;
+  color:#b4c7e5;
+  line-height:1.7;
 }
 
 .tag {
-  display: inline-block;
-  color: var(--cyan);
-  background: #092b43;
-  border: 1px solid #145477;
-  border-radius: 20px;
-  padding: 6px 11px;
-  font-size: 11px;
-  margin-bottom: 12px;
+  display:inline-block;
+  color:var(--cyan);
+  background:#06233b;
+  border:1px solid #12639b;
+  border-radius:20px;
+  padding:6px 11px;
+  font-size:10px;
+  letter-spacing:1px;
 }
 
 .section-title {
-  font-size: 19px;
-  margin: 28px 0 14px;
+  font-size:19px;
+  margin:28px 0 14px;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 15px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
 }
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 19px;
-  min-width: 0;
+.card,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+  min-width:0;
 }
 
-.card h3 {
-  font-size: 15px;
-  margin-bottom: 12px;
+.card h3,.panel h3 {
+  font-size:15px;
+  margin-bottom:12px;
 }
 
 .muted {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
 }
 
 .big-number {
-  font-size: 25px;
-  font-weight: bold;
-  margin: 9px 0;
+  font-size:25px;
+  font-weight:bold;
+  margin:10px 0;
 }
 
-.blue {
-  color: var(--cyan);
+.blue {color:var(--cyan)}
+.gold {color:var(--gold)}
+.green {color:var(--green)}
+.red {color:var(--red)}
+
+button,.main-link {
+  border:1px solid #1479dc;
+  border-radius:8px;
+  padding:11px 15px;
+  background:linear-gradient(100deg,#0756b9,#008fe8);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:12px;
+  text-decoration:none;
+  display:inline-block;
 }
 
-.gold {
-  color: var(--gold);
-}
-
-.green {
-  color: var(--green);
-}
-
-.red {
-  color: var(--red);
-}
-
-button, .main-link {
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 15px;
-  background: linear-gradient(100deg, #0877e8, #00aeea);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 13px;
-}
-
-button:hover, .main-link:hover {
-  opacity: .85;
+button:hover {
+  box-shadow:0 0 14px #008cff70;
 }
 
 button.secondary {
-  background: #243653;
-  border: 1px solid #3a5275;
+  background:#15243b;
+  border-color:#344968;
 }
 
 button.gold-button {
-  background: linear-gradient(100deg, #b77b13, #f3c44d);
-  color: #17120a;
+  background:linear-gradient(100deg,#b77b13,#edc75c);
+  color:#17120a;
+  border:0;
 }
 
-input, select, textarea {
-  width: 100%;
-  background: #081326;
-  color: white;
-  border: 1px solid #304666;
-  border-radius: 8px;
-  padding: 12px;
-  margin: 8px 0 13px;
-  outline: none;
+input,select,textarea {
+  width:100%;
+  background:#070e1b;
+  color:white;
+  border:1px solid #29415f;
+  border-radius:8px;
+  padding:12px;
+  margin:8px 0 13px;
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--cyan);
 }
 
 label {
-  font-size: 12px;
-  color: #b6c8e5;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 20px;
-  margin-top: 15px;
+  color:#bdcbe0;
+  font-size:12px;
 }
 
 .market-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
 }
 
 .market-row:last-child {
-  border-bottom: 0;
+  border-bottom:0;
 }
 
-.chart {
-  height: 180px;
-  border-radius: 10px;
-  background:
-    linear-gradient(180deg, transparent 24%, #203452 25%, transparent 26%),
-    linear-gradient(180deg, transparent 49%, #203452 50%, transparent 51%),
-    linear-gradient(180deg, transparent 74%, #203452 75%, transparent 76%),
-    #091426;
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  text-align: center;
-  padding: 15px;
+.chart-wrap {
+  background:#070e1b;
+  border:1px solid #1c3455;
+  border-radius:12px;
+  padding:12px;
+  overflow:hidden;
+}
+
+.chart-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.chart-buttons {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.chart-buttons button {
+  padding:7px 10px;
+  font-size:10px;
+}
+
+.chart-buttons button.active {
+  background:var(--gold);
+  color:#111;
+  border-color:var(--gold);
+}
+
+#marketChart {
+  width:100%;
+  height:250px;
+  display:block;
 }
 
 .notice {
-  background: #17253d;
-  border-left: 3px solid var(--gold);
-  padding: 12px;
-  border-radius: 7px;
-  color: #c9d5e8;
-  font-size: 12px;
-  line-height: 1.6;
-  margin-top: 12px;
+  background:#171a24;
+  border-left:3px solid var(--gold);
+  border-radius:7px;
+  padding:13px;
+  color:#c6d0df;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:16px;
 }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
 }
 
-th, td {
-  text-align: left;
-  padding: 11px 8px;
-  border-bottom: 1px solid var(--border);
+th,td {
+  text-align:left;
+  padding:11px 8px;
+  border-bottom:1px solid var(--border);
 }
 
 th {
-  color: var(--cyan);
+  color:var(--cyan);
 }
 
 footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--muted);
-  padding: 25px 10px;
-  margin-top: 35px;
-  font-size: 12px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:25px 10px;
+  margin-top:35px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 @media(max-width:600px) {
-  header {
-    padding: 15px 4%;
-  }
-  .logo {
-    font-size: 17px;
-  }
-  nav {
-    gap: 11px;
-  }
-  nav a {
-    font-size: 11px;
-  }
-  .welcome h1 {
-    font-size: 22px;
-  }
-  .container {
-    width: 94%;
-  }
+  header {padding:15px 4%}
+  .logo {font-size:17px}
+  nav {gap:11px}
+  nav a {font-size:11px}
+  .welcome h1 {font-size:22px}
+  .container {width:94%}
+  #marketChart {height:210px}
 }
 </style>
 </head>
@@ -303,17 +302,18 @@ footer {
   <nav>
     <a href="#dashboard">Dashboard</a>
     <a href="#markets">Markets</a>
+    <a href="#analysis">Charts</a>
+    <a href="#bots">Strategies</a>
     <a href="#practice">Practice</a>
-    <a href="#learning">Learning</a>
   </nav>
 </header>
 
 <main class="container">
 
 <section class="welcome">
-  <div class="tag">PRO EDUCATIONAL PLATFORM</div>
-  <h1>Welcome to Adrian Trade Scheme</h1>
-  <p>Learn market concepts, explore strategy ideas and practise with virtual funds in a modern trading-style dashboard.</p>
+  <span class="tag">PRO EDUCATIONAL PLATFORM</span>
+  <h1>Welcome to ADRIAN TRADE SCHEME</h1>
+  <p>Explore market concepts, study strategies and practise using virtual funds in a modern trading-style environment.</p>
 </section>
 
 <section id="dashboard">
@@ -328,8 +328,8 @@ footer {
 
     <div class="card">
       <p class="muted">Practice Activities</p>
-      <div class="big-number" id="activityCount">0</div>
-      <p class="muted">Your demo activity count</p>
+      <div class="big-number gold" id="activityCount">0</div>
+      <p class="muted">Recorded activities</p>
     </div>
 
     <div class="card">
@@ -341,7 +341,7 @@ footer {
     <div class="card">
       <p class="muted">Platform Status</p>
       <div class="big-number blue">ONLINE</div>
-      <p class="muted">Local demo interface</p>
+      <p class="muted">Demo interface</p>
     </div>
   </div>
 </section>
@@ -349,69 +349,77 @@ footer {
 <section id="markets">
   <h2 class="section-title">Market Watch</h2>
   <div class="panel">
-    <p class="muted">Illustrative market examples — these are not live prices or trade recommendations.</p>
+    <p class="muted">Illustrative examples, not live market prices.</p>
 
     <div class="market-row">
       <span>Volatility Index Example</span>
-      <span class="blue">Demo data</span>
+      <span class="blue">DEMO</span>
     </div>
+
     <div class="market-row">
       <span>Currency Pair Example</span>
-      <span class="green">Demo data</span>
+      <span class="green">DEMO</span>
     </div>
+
     <div class="market-row">
       <span>Stock Index Example</span>
-      <span class="gold">Demo data</span>
+      <span class="gold">DEMO</span>
     </div>
+
     <div class="market-row">
       <span>Commodities Example</span>
-      <span class="blue">Demo data</span>
+      <span class="blue">DEMO</span>
     </div>
   </div>
 </section>
 
 <section id="analysis">
-  <h2 class="section-title">Market Analysis Workspace</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Chart Preview</h3>
-      <div class="chart">Educational chart preview<br>No live market feed connected</div>
+  <h2 class="section-title">Advanced Chart Analysis</h2>
+
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div>
+        <h3>Market Movement</h3>
+        <p class="muted">Animated illustrative candlesticks</p>
+      </div>
+
+      <div class="chart-buttons">
+        <button class="active" onclick="setSpeed(1200,this)">1M</button>
+        <button class="secondary" onclick="setSpeed(800,this)">5M</button>
+        <button class="secondary" onclick="setSpeed(450,this)">15M</button>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Analysis Notes</h3>
-      <label for="analysisNotes">Write your observations</label>
-      <textarea id="analysisNotes" rows="5" placeholder="Example: I noticed a possible trend..."></textarea>
-      <button onclick="saveNotes()">Save Notes</button>
-      <p class="muted" id="notesStatus"></p>
-    </div>
+    <canvas id="marketChart"></canvas>
+
+    <p class="muted">Blue and gold theme • Demo chart only</p>
   </div>
 </section>
 
 <section id="bots">
   <h2 class="section-title">Strategy Learning Lab</h2>
+
   <div class="grid">
     <div class="card">
       <h3>Strategy Builder</h3>
-      <p class="muted">Create and describe a strategy idea for learning. This does not execute trades.</p>
       <label for="strategyName">Strategy name</label>
       <input id="strategyName" placeholder="Enter strategy name">
+
       <label for="strategyDetails">Strategy explanation</label>
-      <textarea id="strategyDetails" rows="3" placeholder="Describe the idea and its risks"></textarea>
+      <textarea id="strategyDetails" rows="3" placeholder="Describe your learning idea"></textarea>
+
       <button onclick="saveStrategy()">Save Strategy</button>
-      <p class="muted" id="strategyStatus"></p>
+      <p id="strategyStatus" class="muted"></p>
     </div>
 
     <div class="card">
       <h3>Premium Learning Area</h3>
-      <p class="muted">A space for advanced educational lessons, strategy journals and risk-management exercises.</p>
-      <span class="tag">LEARNING AREA</span>
-      <p class="muted">No paid signals or automated execution are provided.</p>
+      <span class="tag">ADVANCED EDUCATION</span>
+      <p class="muted">A space for lessons, strategy journals and risk-management exercises.</p>
     </div>
 
     <div class="card">
       <h3>Even & Odd Concepts</h3>
-      <p class="muted">Learn how even and odd numbers work using simple examples.</p>
       <label for="numberCheck">Enter a whole number</label>
       <input id="numberCheck" type="number" placeholder="Enter a number">
       <button onclick="checkNumber()">Check Number</button>
@@ -422,20 +430,21 @@ footer {
 
 <section id="practice">
   <h2 class="section-title">Virtual Practice Desk</h2>
+
   <div class="panel">
     <span class="tag">VIRTUAL FUNDS ONLY</span>
     <h3>Practice Activity</h3>
-    <p class="muted">This is a learning simulation. It does not connect to a broker, use real funds or predict market outcomes.</p>
+    <p class="muted">Record a learning exercise using demo credits. No broker connection or real-money trading.</p>
 
-    <label for="practiceType">Choose a learning exercise</label>
+    <label for="practiceType">Exercise type</label>
     <select id="practiceType">
-      <option value="Market observation">Market observation</option>
-      <option value="Trend identification">Trend identification</option>
-      <option value="Risk calculation">Risk calculation</option>
-      <option value="Strategy review">Strategy review</option>
+      <option>Market observation</option>
+      <option>Trend identification</option>
+      <option>Risk calculation</option>
+      <option>Strategy review</option>
     </select>
 
-    <label for="practiceAmount">Virtual credits to record</label>
+    <label for="practiceAmount">Virtual credits</label>
     <input id="practiceAmount" type="number" min="1" placeholder="Example: 100">
 
     <button onclick="recordPractice()">Record Practice</button>
@@ -449,12 +458,12 @@ footer {
         <thead>
           <tr>
             <th>Exercise</th>
-            <th>Virtual Credits</th>
+            <th>Credits</th>
             <th>Date</th>
           </tr>
         </thead>
         <tbody id="practiceHistory">
-          <tr><td colspan="3" class="muted">No practice activities yet.</td></tr>
+          <tr><td colspan="3">No activities yet.</td></tr>
         </tbody>
       </table>
     </div>
@@ -463,52 +472,57 @@ footer {
 
 <section id="risk">
   <h2 class="section-title">Risk Management Calculator</h2>
+
   <div class="grid">
     <div class="card">
-      <h3>Practice Risk Calculator</h3>
+      <h3>Risk Calculator</h3>
       <label for="accountSize">Example account size</label>
-      <input id="accountSize" type="number" placeholder="Example: 10000">
+      <input id="accountSize" type="number" placeholder="10000">
 
-      <label for="riskPercent">Risk percentage for the exercise</label>
-      <input id="riskPercent" type="number" min="0" max="100" step="0.1" placeholder="Example: 1">
+      <label for="riskPercent">Risk percentage</label>
+      <input id="riskPercent" type="number" min="0" max="100" step="0.1" placeholder="1">
 
       <button onclick="calculateRisk()">Calculate</button>
       <div class="big-number blue" id="riskResult">0.00</div>
-      <p class="muted">Educational calculation only. Not a recommendation to risk money.</p>
+      <p class="muted">Educational calculation only.</p>
     </div>
 
     <div class="card">
-      <h3>Risk Management Rules</h3>
-      <p class="muted">01 — Understand the risk before an activity.</p>
-      <p class="muted">02 — Avoid decisions based on emotion.</p>
+      <h3>Risk Awareness</h3>
+      <p class="muted">01 — Understand uncertainty.</p>
+      <p class="muted">02 — Avoid emotional decisions.</p>
       <p class="muted">03 — Practise with virtual examples.</p>
-      <p class="muted">04 — Remember that losses are possible in markets.</p>
+      <p class="muted">04 — No strategy guarantees results.</p>
     </div>
   </div>
 </section>
 
 <section id="learning">
   <h2 class="section-title">Learning Centre</h2>
+
   <div class="grid">
     <div class="card">
       <h3>Market Basics</h3>
-      <p class="muted">Learn what markets are, how prices can change and why uncertainty matters.</p>
+      <p class="muted">Understand markets and price movements.</p>
     </div>
+
     <div class="card">
       <h3>Technical Analysis</h3>
-      <p class="muted">Study chart patterns, trends and indicators as educational concepts.</p>
+      <p class="muted">Study charts, trends and indicators.</p>
     </div>
+
     <div class="card">
       <h3>Risk Awareness</h3>
-      <p class="muted">Understand uncertainty, risk limits and why no strategy guarantees a result.</p>
+      <p class="muted">Learn about uncertainty and responsible decisions.</p>
     </div>
   </div>
 </section>
 
 <section id="assistant">
   <h2 class="section-title">Learning Assistant</h2>
+
   <div class="panel">
-    <p class="muted">Ask a basic educational question about market concepts.</p>
+    <label for="questionInput">Ask an educational question</label>
     <input id="questionInput" placeholder="Example: What is a trend?">
     <button onclick="answerQuestion()">Ask</button>
     <p id="assistantAnswer" class="blue" style="margin-top:12px"></p>
@@ -516,25 +530,18 @@ footer {
 </section>
 
 <div class="notice">
-  Important: ADRIAN TRADE SCHEME PRO is an independent educational demo. It is not affiliated with Deriv. It does not provide financial advice, live prices, trading signals or real-money trading services.
+  ADRIAN TRADE SCHEME PRO is an independent educational demonstration. It is not affiliated with Deriv and does not provide live market data, financial advice, trade signals or real-money trading.
 </div>
 
 </main>
 
 <footer>
   © 2026 ADRIAN TRADE SCHEME PRO. Educational use only.
-</footer>
-<script>
+            </footer>
+     <script>
 let activityCount = 0;
 let virtualBalance = 10000;
 let history = [];
-
-function saveNotes() {
-  const notes = document.getElementById("analysisNotes").value;
-  localStorage.setItem("adrianAnalysisNotes", notes);
-  document.getElementById("notesStatus").textContent =
-    "Your notes have been saved on this device.";
-}
 
 function saveStrategy() {
   const name = document.getElementById("strategyName").value.trim();
@@ -542,7 +549,7 @@ function saveStrategy() {
 
   if (!name || !details) {
     document.getElementById("strategyStatus").textContent =
-      "Please enter both a strategy name and explanation.";
+      "Please complete both fields.";
     return;
   }
 
@@ -550,7 +557,7 @@ function saveStrategy() {
   localStorage.setItem("adrianStrategyDetails", details);
 
   document.getElementById("strategyStatus").textContent =
-    "Your learning strategy has been saved.";
+    "Strategy saved successfully.";
 }
 
 function checkNumber() {
@@ -558,14 +565,14 @@ function checkNumber() {
   const result = document.getElementById("numberResult");
 
   if (value === "") {
-    result.textContent = "Please enter a number.";
+    result.textContent = "Enter a number first.";
     return;
   }
 
   const number = Number(value);
 
   if (!Number.isInteger(number)) {
-    result.textContent = "Please enter a whole number.";
+    result.textContent = "Enter a whole number.";
     return;
   }
 
@@ -580,24 +587,22 @@ function recordPractice() {
   const status = document.getElementById("practiceStatus");
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    status.textContent = "Enter a positive number of virtual credits.";
+    status.textContent = "Enter a positive virtual credit amount.";
     return;
   }
 
   if (amount > virtualBalance) {
-    status.textContent = "Not enough virtual credits in this demo.";
+    status.textContent = "Not enough virtual credits.";
     return;
   }
 
   virtualBalance -= amount;
   activityCount++;
 
-  const date = new Date().toLocaleString();
-
   history.unshift({
     type: type,
     amount: amount,
-    date: date
+    date: new Date().toLocaleString()
   });
 
   document.getElementById("balance").textContent =
@@ -608,7 +613,7 @@ function recordPractice() {
 
   document.getElementById("activityCount").textContent = activityCount;
 
-  status.textContent = "Practice activity recorded using virtual credits.";
+  status.textContent = "Practice recorded successfully.";
 
   document.getElementById("practiceAmount").value = "";
 
@@ -617,29 +622,16 @@ function recordPractice() {
 
 function updateHistory() {
   const table = document.getElementById("practiceHistory");
-
-  if (history.length === 0) {
-    table.innerHTML =
-      '<tr><td colspan="3">No practice activities yet.</td></tr>';
-    return;
-  }
-
   table.innerHTML = "";
 
   history.forEach(function(item) {
     const row = document.createElement("tr");
 
-    const typeCell = document.createElement("td");
-    const amountCell = document.createElement("td");
-    const dateCell = document.createElement("td");
-
-    typeCell.textContent = item.type;
-    amountCell.textContent = item.amount.toFixed(2);
-    dateCell.textContent = item.date;
-
-    row.appendChild(typeCell);
-    row.appendChild(amountCell);
-    row.appendChild(dateCell);
+    [item.type, item.amount.toFixed(2), item.date].forEach(function(value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
 
     table.appendChild(row);
   });
@@ -676,51 +668,170 @@ function answerQuestion() {
   const answer = document.getElementById("assistantAnswer");
 
   if (!question.trim()) {
-    answer.textContent = "Please enter a question.";
-    return;
-  }
-
-  if (question.includes("trend")) {
+    answer.textContent = "Enter a question first.";
+  } else if (question.includes("trend")) {
     answer.textContent =
       "A trend is the general direction in which a market price moves over time.";
   } else if (question.includes("risk")) {
     answer.textContent =
-      "Risk means the possibility that an outcome may be different from what you expect.";
-  } else if (question.includes("even") || question.includes("odd")) {
-    answer.textContent =
-      "Even numbers divide by 2 with no remainder. Odd numbers leave a remainder of 1.";
+      "Risk is the possibility that an outcome may differ from what you expect.";
   } else if (question.includes("candle")) {
     answer.textContent =
-      "A candlestick is a chart element that represents price movement during a selected time period.";
+      "A candlestick represents price movement during a selected time period.";
   } else if (question.includes("indicator")) {
     answer.textContent =
-      "An indicator is a mathematical tool used to study price or market data. It cannot guarantee future results.";
+      "An indicator is a mathematical tool used to study market data.";
+  } else if (question.includes("even") || question.includes("odd")) {
+    answer.textContent =
+      "Even numbers divide by 2 without a remainder. Odd numbers leave a remainder of 1.";
   } else {
     answer.textContent =
-      "Try asking about trends, risk, candlesticks, indicators, or even and odd numbers.";
+      "Try asking about trends, risk, candles, indicators, even or odd numbers.";
   }
+}
+
+/* ANIMATED EDUCATIONAL CHART */
+
+const canvas = document.getElementById("marketChart");
+const ctx = canvas.getContext("2d");
+
+let chartSpeed = 1200;
+let candleData = [];
+let chartTimer;
+
+function createCandles() {
+  candleData = [];
+  let price = 100;
+
+  for (let i = 0; i < 32; i++) {
+    const open = price;
+    const close = open + (Math.random() - 0.47) * 5;
+    const high = Math.max(open, close) + Math.random() * 2;
+    const low = Math.min(open, close) - Math.random() * 2;
+
+    candleData.push({open, close, high, low});
+    price = close;
+  }
+}
+
+function drawChart() {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * ratio;
+  canvas.height = rect.height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const width = rect.width;
+  const height = rect.height;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const values = candleData.flatMap(c => [c.high, c.low]);
+  const max = Math.max(...values) + 2;
+  const min = Math.min(...values) - 2;
+
+  function y(value) {
+    return height - ((value - min) / (max - min)) * (height - 25) - 10;
+  }
+
+  ctx.strokeStyle = "#172c49";
+  ctx.lineWidth = 1;
+
+  for (let i = 1; i <= 4; i++) {
+    const lineY = height * i / 5;
+    ctx.beginPath();
+    ctx.moveTo(0, lineY);
+    ctx.lineTo(width, lineY);
+    ctx.stroke();
+  }
+
+  const spacing = width / candleData.length;
+  const candleWidth = Math.max(3, spacing * 0.55);
+
+  candleData.forEach((candle, index) => {
+    const x = spacing * index + spacing / 2;
+    const rising = candle.close >= candle.open;
+
+    ctx.strokeStyle = rising ? "#00d9a0" : "#ff526d";
+    ctx.fillStyle = rising ? "#00d9a0" : "#ff526d";
+
+    ctx.beginPath();
+    ctx.moveTo(x, y(candle.high));
+    ctx.lineTo(x, y(candle.low));
+    ctx.stroke();
+
+    const top = Math.min(y(candle.open), y(candle.close));
+    const bottom = Math.max(y(candle.open), y(candle.close));
+
+    ctx.fillRect(
+      x - candleWidth / 2,
+      top,
+      candleWidth,
+      Math.max(2, bottom - top)
+    );
+  });
+
+  ctx.fillStyle = "#e9b949";
+  ctx.font = "11px Arial";
+  ctx.fillText("ILLUSTRATIVE DEMO DATA", 8, 14);
+}
+
+function updateChart() {
+  let last = candleData[candleData.length - 1];
+  let open = last.close;
+  let close = open + (Math.random() - 0.47) * 5;
+
+  candleData.push({
+    open: open,
+    close: close,
+    high: Math.max(open, close) + Math.random() * 2,
+    low: Math.min(open, close) - Math.random() * 2
+  });
+
+  if (candleData.length > 32) {
+    candleData.shift();
+  }
+
+  drawChart();
+}
+
+function setSpeed(speed, button) {
+  chartSpeed = speed;
+
+  document.querySelectorAll(".chart-buttons button").forEach(function(item) {
+    item.classList.remove("active");
+    item.classList.add("secondary");
+  });
+
+  button.classList.add("active");
+  button.classList.remove("secondary");
+
+  clearInterval(chartTimer);
+  chartTimer = setInterval(updateChart, chartSpeed);
 }
 
 function loadSavedInformation() {
-  const notes = localStorage.getItem("adrianAnalysisNotes");
-  const strategyName = localStorage.getItem("adrianStrategyName");
-  const strategyDetails = localStorage.getItem("adrianStrategyDetails");
+  const name = localStorage.getItem("adrianStrategyName");
+  const details = localStorage.getItem("adrianStrategyDetails");
 
-  if (notes) {
-    document.getElementById("analysisNotes").value = notes;
+  if (name) {
+    document.getElementById("strategyName").value = name;
   }
 
-  if (strategyName) {
-    document.getElementById("strategyName").value = strategyName;
-  }
-
-  if (strategyDetails) {
-    document.getElementById("strategyDetails").value = strategyDetails;
+  if (details) {
+    document.getElementById("strategyDetails").value = details;
   }
 }
 
+createCandles();
+drawChart();
+chartTimer = setInterval(updateChart, chartSpeed);
 loadSavedInformation();
+
+window.addEventListener("resize", drawChart);
 </script>
 
 </body>
-</html>
+</html>       
