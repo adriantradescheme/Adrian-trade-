@@ -596,6 +596,17 @@ footer {
   </div>
 </section>
   <section id="bot-performance">
+    <section id="strategy-history">
+  <h2 class="section-title">STRATEGY HISTORY PRO</h2>
+
+  <div class="panel">
+    <h3>Saved Strategies</h3>
+    <div id="strategyHistoryList">
+      <p class="muted">No saved strategies yet.</p>
+    </div>
+    <button onclick="refreshStrategyHistory()">Refresh History</button>
+  </div>
+    </section>
   <h2 class="section-title">BOT PERFORMANCE DASHBOARD</h2>
 
   <div class="grid">
@@ -1033,6 +1044,43 @@ function resetBot() {
 
 setInterval(refreshPerformance, 1000);
 refreshPerformance();
+       function refreshStrategyHistory() {
+  const container = document.getElementById("strategyHistoryList");
+
+  const history = JSON.parse(
+    localStorage.getItem("strategyHistory") || "[]"
+  );
+
+  container.innerHTML = "";
+
+  if (history.length === 0) {
+    container.textContent = "No saved strategies yet.";
+    return;
+  }
+
+  history.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      item.type + " | " + item.timeframe;
+
+    const date = document.createElement("p");
+    date.textContent = "Saved: " + item.date;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + item.status;
+
+    card.append(title, details, date, status);
+    container.appendChild(card);
+  });
+}
+
+refreshStrategyHistory();
 </script>
 
 </body>
